@@ -45,7 +45,6 @@
       brave
       discord
       teams-for-linux
-      obsidian
       inkscape
       vlc
       dbeaver-bin
@@ -69,5 +68,6 @@
       thunderbird
       spotify
       winbox
+      obsidian
     ]);
 }

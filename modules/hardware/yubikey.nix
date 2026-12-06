@@ -7,6 +7,12 @@
   security.pam.services = {
     login.u2fAuth = true;
     sudo.u2fAuth = true;
-    i3lock.u2fAuth = true;
+    polkit-1.u2fAuth = true;
+  };
+
+  systemd.services."polkit-agent-helper@".serviceConfig = {
+    PrivateDevices = false;
+    DeviceAllow = [ "char-hidraw rw" "/dev/urandom r" ];
+    ProtectHome = "read-only";
   };
 }

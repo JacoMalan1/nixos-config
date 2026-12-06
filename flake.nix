@@ -41,6 +41,10 @@
       url = "github:noctalia-dev/noctalia-shell/v5.5.0";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    tree-sitter-melt = {
+      url = "gitlab:CodeLog-Development/tree-sitter-melt";
+      flake = false;
+    };
   };
 
   outputs =

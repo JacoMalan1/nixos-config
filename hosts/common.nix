@@ -63,6 +63,12 @@ in
 
     programs.dconf.enable = true;
 
+    programs.ssh.kexAlgorithms = [
+      "mlkem768x25519-sha256"
+      "sntrup761x25519-sha512"
+      "sntrup761x25519-sha512@openssh.com"
+    ];
+
     environment.systemPackages =
       with pkgs.stable;
       [

@@ -319,7 +319,8 @@
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "rust-overlay": "rust-overlay",
-        "strain": "strain"
+        "strain": "strain",
+        "tree-sitter-melt": "tree-sitter-melt"
       }
     },
     "rust-overlay": {
@@ -413,6 +414,22 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "tree-sitter-melt": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795536069,
+        "narHash": "sha256-ROdq+DTJGXZDhYHh5uASgffcA5ZEmAqBYuYm75f4b6c=",
+        "owner": "CodeLog-Development",
+        "repo": "tree-sitter-melt",
+        "rev": "b565973c870016e34c9717bd878b1aa345e1646c",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "CodeLog-Development",
+        "repo": "tree-sitter-melt",
+        "type": "gitlab"
       }
     }
   },
