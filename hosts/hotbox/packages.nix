@@ -73,7 +73,7 @@ in
 
       gradle
       renderdoc
-      libsForQt5.qt5.qtwayland
+      qt5.qtwayland
 
       stellarium
       freecad

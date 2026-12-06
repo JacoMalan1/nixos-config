@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -38,7 +38,7 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
     noctalia = {
-      url = "github:noctalia-dev/noctalia-shell/v5.5.0";
+      url = "github:noctalia-dev/noctalia-shell/v5.6.0";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     tree-sitter-melt = {

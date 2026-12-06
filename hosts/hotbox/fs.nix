@@ -8,7 +8,6 @@
     ];
   };
 
-  boot.initrd.luks.fido2Support = false;
   boot.initrd.luks.devices = {
     "luks-ba3cf3e3-a001-4e13-9740-8116f72bc66c" = {
       device = "/dev/disk/by-uuid/ba3cf3e3-a001-4e13-9740-8116f72bc66c";

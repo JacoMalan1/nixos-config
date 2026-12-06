@@ -41,7 +41,6 @@
       };
     };
   };
-  security.unprivilegedUsernsClone = true;
 
   # Grant the audio group direct realtime scheduling permission. Without this,
   # PipeWire falls back to requesting RT via rtkit/xdg-desktop-portal, which on

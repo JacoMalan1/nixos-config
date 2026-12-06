@@ -1,5 +1,4 @@
 { ... }: {
-  boot.initrd.luks.fido2Support = false;
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/4c5be6b8-dfc0-48fd-8f12-05808a026091";
     fsType = "ext4";
