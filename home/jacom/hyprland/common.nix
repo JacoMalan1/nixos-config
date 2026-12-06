@@ -68,8 +68,11 @@ in
           gaps_in = 5;
           gaps_out = 10;
           "col.active_border" = "0xff98971a";
-          layout = "master";
+          layout = "dwindle";
         };
+	dwindle = {
+	  force_split = 2;
+	};
         decoration = {
           rounding = 20;
           rounding_power = 2;
@@ -177,13 +180,31 @@ in
           {
             _args = [
               "ALT + SHIFT + code:21"
-              (lib.generators.mkLuaInline "hl.dsp.layout('mfact +0.05')")
+              (lib.generators.mkLuaInline "hl.dsp.layout('splitratio +0.05')")
             ];
           }
           {
             _args = [
               "ALT + SHIFT + code:20"
-              (lib.generators.mkLuaInline "hl.dsp.layout('mfact -0.05')")
+              (lib.generators.mkLuaInline "hl.dsp.layout('splitratio -0.05')")
+            ];
+          }
+          {
+            _args = [
+              "ALT + space"
+              (lib.generators.mkLuaInline ''
+                function()
+                  local layouts = { "dwindle", "master", "scrolling", "monocle" }
+                  local ws = hl.get_active_special_workspace() or hl.get_active_workspace()
+                  local nxt = layouts[1]
+                  for i, l in ipairs(layouts) do
+                    if l == ws.tiled_layout then
+                      nxt = layouts[i % #layouts + 1]
+                      break
+                    end
+                  end
+                  hl.workspace_rule({ workspace = ws.name, layout = nxt })
+                end'')
             ];
           }
           {
@@ -434,6 +455,11 @@ in
         ];
 
       window_rule = [
+        {
+          name = "suppress-maximize-events";
+          match.class = ".*";
+          suppress_event = "maximize";
+        }
         {
           match.class = "Tor Browser";
           float = true;

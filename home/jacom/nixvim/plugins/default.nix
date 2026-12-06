@@ -93,12 +93,18 @@
         settings.highlight.enable = true;
         grammarPackages = pkgs.vimPlugins.nvim-treesitter.allGrammars ++ [
           # inputs.tree-sitter-flatbuffers.packages.${system}.default
+          (pkgs.tree-sitter.buildGrammar {
+            language = "melt";
+            version = "0.1.0+${inputs.tree-sitter-melt.shortRev or "dirty"}";
+            src = inputs.tree-sitter-melt;
+          })
         ];
         languageRegister.flatbuffers = "fbs";
         luaConfig.post = ''
           	  vim.filetype.add({
           	    extension = {
           	      fbs = "flatbuffers",
+          	      melt = "melt",
           	    },
           	  })
           	'';
